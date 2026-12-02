@@ -1,0 +1,6 @@
+{{- if eq .chezmoi.os "windows" -}}
+# Alias definitions
+{{   include "environments/windows/powershell/aliases.ps1" }}
+# Profile init script
+{{   include "environments/windows/powershell/profile.ps1" }}
+{{- end -}}

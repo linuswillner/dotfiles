@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.os "windows" }}
+.os-customizer
+.maintenance
+.oh-my-zsh
+.config/zed
+{{ end }}
+{{ if ne .chezmoi.os "windows" }}
+Documents/PowerShell
+AppData
+{{ end }}
