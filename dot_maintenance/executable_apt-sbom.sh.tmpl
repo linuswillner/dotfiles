@@ -7,47 +7,55 @@ SBOM_PATH="$HOME/.local/share/chezmoi/environments/{{ .chezmoi.os }}/sbom/apt"
 
 COMMAND="${1:-}"
 
-if [[ "$COMMAND" == "install" || "$COMMAND" == "remove" ]]; then
-  # Retrieve list of packages to install/remove from command parameters, also collect the flags
-  PACKAGES_TO_INSTALL=()
-  PACKAGES_TO_SBOM=()
-  FLAGS=()
-
-  for arg in "${@:2}"; do
-    if [[ "$arg" =~ ^-- ]]; then
-      FLAGS+=("$arg")
-    elif [[ "$arg" =~ ^[./~] ]]; then
-      echo "Warning: Package '$arg' is being installed from local deb, skipping it in the SBOM"
-      PACKAGES_TO_INSTALL+=("$arg")
-    else
-      PACKAGES_TO_INSTALL+=("$arg")
-      PACKAGES_TO_SBOM+=("$arg")
-    fi
-  done
-
-  sudo apt "$COMMAND" "${FLAGS[@]}" "${PACKAGES_TO_INSTALL[@]}"
-  echo "Installation completed. Updating APT SBOM..."
-
-  cp "$SBOM_PATH" "$SBOM_PATH.tmp"
-
-  if [[ "$COMMAND" == "install" ]]; then
-    # Add packages to the SBOM
-    for package in "${PACKAGES_TO_SBOM[@]}"; do
-      echo "$package" >> "$SBOM_PATH.tmp"
-    done
-  elif [[ "$COMMAND" == "remove" ]]; then
-    # Remove packages from the SBOM
-    for package in "${PACKAGES_TO_SBOM[@]}"; do
-      sed -i "/^$package\$/d" "$SBOM_PATH.tmp"
-    done
-  fi
-
-  mv "$SBOM_PATH.tmp" "$SBOM_PATH"
-  sort -u "$SBOM_PATH" -o "$SBOM_PATH"
-
-  chezmoi git -- add "environments/{{ .chezmoi.os }}/sbom/apt"
-  chezmoi git -- commit -m "Automatic APT SBOM update (OS: {{ .chezmoi.os }})"
-  echo "APT SBOM updated."
-else
+if [[ "$COMMAND" != "install" && "$COMMAND" != "remove" ]]; then
+  # Pass command directly to APT without modifying the SBOM
   sudo apt "$@"
+  exit 0
 fi
+
+# Retrieve list of packages to install/remove from command parameters, also collect the flags
+PACKAGES_TO_INSTALL=()
+PACKAGES_TO_SBOM=()
+FLAGS=()
+
+for arg in "${@:2}"; do
+  if [[ "$arg" =~ ^-- ]]; then
+    FLAGS+=("$arg")
+  elif [[ "$arg" =~ ^[./~] ]]; then
+    echo "Warning: Package '$arg' is being installed from local deb, skipping it in the SBOM"
+    PACKAGES_TO_INSTALL+=("$arg")
+  else
+    PACKAGES_TO_INSTALL+=("$arg")
+    PACKAGES_TO_SBOM+=("$arg")
+  fi
+done
+
+sudo apt "$COMMAND" "${FLAGS[@]}" "${PACKAGES_TO_INSTALL[@]}"
+echo "Installation completed."
+
+cp "$SBOM_PATH" "$SBOM_PATH.tmp"
+
+if [[ "$COMMAND" == "install" ]]; then
+  # Add packages to the SBOM
+  for package in "${PACKAGES_TO_SBOM[@]}"; do
+    echo "$package" >> "$SBOM_PATH.tmp"
+  done
+elif [[ "$COMMAND" == "remove" ]]; then
+  # Remove packages from the SBOM
+  for package in "${PACKAGES_TO_SBOM[@]}"; do
+    sed -i "/^$package\$/d" "$SBOM_PATH.tmp"
+  done
+fi
+
+mv "$SBOM_PATH.tmp" "$SBOM_PATH"
+sort -u "$SBOM_PATH" --output "$SBOM_PATH"
+
+if [[ -z "$(chezmoi git -- diff --cached)" ]]; then
+  echo "No SBOM changes detected."
+  exit 0
+fi
+
+echo "Updating APT SBOM..."
+chezmoi git -- add "environments/{{ .chezmoi.os }}/sbom/apt"
+chezmoi git -- commit -m "Automatic APT SBOM update (OS: {{ .chezmoi.os }})"
+echo "APT SBOM updated."
