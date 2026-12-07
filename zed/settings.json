@@ -8,6 +8,12 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   // Basic settings
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
   "search": {
     "include_ignored": true
   },
@@ -44,6 +50,7 @@
     "git_status": false
   },
   "outline_panel": {
+    "dock": "left",
     "git_status": false
   },
   "status_bar": {
@@ -71,8 +78,13 @@
     "metrics": false
   },
   "agent": {
-    "enabled": false,
-    "button": false
+    "dock": "right",
+    "default_profile": "write",
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "enabled": true,
+    "button": true
   },
   "show_signature_help_after_edits": false,
   "auto_signature_help": false,
