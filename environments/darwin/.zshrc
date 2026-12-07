@@ -4,9 +4,6 @@ fi
 
 # oh-my-zsh
 
-# Temp fix for https://github.com/ohmyzsh/ohmyzsh/issues/12328#issuecomment-2043492331
-zstyle ':omz:alpha:lib:git' async-prompt no 
-
 ZSH_THEME="bullet-train"
 
 BULLETTRAIN_PROMPT_SEPARATE_LINE=true
@@ -50,7 +47,7 @@ eval "$(zoxide init zsh)"
 eval "$(fzf --zsh)"
 
 # Docker Desktop
-source /Users/linusw/.docker/init-zsh.sh || true # Added by Docker Desktop
+source "$HOME/.docker/init-zsh.sh" || true # Added by Docker Desktop
 
 # direnv
 _direnv_hook() {
