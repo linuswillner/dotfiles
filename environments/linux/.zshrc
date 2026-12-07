@@ -51,4 +51,7 @@ if [[ -z "${chpwd_functions[(r)_direnv_hook]+1}" ]]; then
   chpwd_functions=( _direnv_hook ${chpwd_functions[@]} )
 fi
 
-fastfetch
+# Print fastfetch splash (if not disabled)
+if [[ "${NOSPLASH:-}" != "true" ]]; then
+  fastfetch
+fi
