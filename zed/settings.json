@@ -8,12 +8,6 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   // Basic settings
-  "collaboration_panel": {
-    "dock": "left"
-  },
-  "git_panel": {
-    "dock": "left"
-  },
   "search": {
     "include_ignored": true
   },
@@ -54,9 +48,12 @@
     "git_status": false
   },
   "status_bar": {
+    "show_active_file": false,
+    "line_endings_button": true,
     "experimental.show": true
   },
   "tabs": {
+    "file_icons": true,
     "git_status": false
   },
   "indent_guides": {
@@ -64,6 +61,12 @@
   },
   "minimap": {
     "show": "never"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
   },
   // Editing
   "linked_edits": true,
