@@ -8,6 +8,12 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   // Basic settings
+  "file_finder": {
+    "include_ignored": "all"
+  },
+  "search": {
+    "include_ignored": true
+  },
   "lsp_results_location": "picker",
   "go_to_definition_fallback": "find_all_references",
   "git": {
