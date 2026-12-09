@@ -8,9 +8,8 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   // Basic settings
-  "search": {
-    "include_ignored": true
-  },
+  "lsp_results_location": "picker",
+  "go_to_definition_fallback": "find_all_references",
   "git": {
     "show_stage_restore_buttons": false,
     "enable_status": true
