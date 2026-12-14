@@ -38,3 +38,4 @@ alias ecr-login='/Users/linusw/Documents/Projects/Reaktor/YTL/cdk-infra/ecr-logi
 alias ytl-cdk='/Users/linusw/Documents/Projects/Reaktor/YTL/cdk-infra/ytl-cdk-custom.sh'
 alias ytl-aws-exec='/Users/linusw/Documents/Projects/Reaktor/YTL/cdk-infra/ytl-aws-exec.sh'
 alias gpa='./do_in_all.sh git pull'
+alias gsmpa='./do_in_all.sh "git switch master && git pull"'
