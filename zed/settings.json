@@ -8,6 +8,8 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   // Basic settings
+  "default_open_behavior": "new_window",
+  "reveal_if_open": true,
   "file_finder": {
     "include_ignored": "all"
   },
